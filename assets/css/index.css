@@ -77,7 +77,7 @@ a { color: var(--amber); text-underline-offset: .2em; }
     min-height: 100vh;
     min-height: 100svh;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
     text-align: center;
     overflow: hidden;
@@ -87,8 +87,10 @@ a { color: var(--amber); text-underline-offset: .2em; }
 /* fotografia d'apertura: una lenta carrellata in avanti */
 .hero-photo {
     position: absolute;
-    inset: 0;
-    background: url("../img/hero.webp") 50% 45% / cover no-repeat;
+    inset: 0 0 42% 0;
+    background: url("../img/voce.webp") 50% 40% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
+    mask-image: linear-gradient(to bottom, #000 62%, transparent);
     transform-origin: 50% 50%;
     animation: heroIn 1.6s ease-out backwards, heroPush 40s 1.6s ease-in-out infinite alternate;
 }
@@ -113,9 +115,7 @@ a { color: var(--amber); text-underline-offset: .2em; }
     content: '';
     position: absolute;
     inset: 0;
-    background:
-        radial-gradient(ellipse 70% 55% at 50% 50%, rgba(8, 11, 20, .62), transparent 75%),
-        linear-gradient(to bottom, var(--bg) 0, rgba(8, 11, 20, .35) 22%, rgba(8, 11, 20, .15) 60%, var(--bg) 100%);
+    background: linear-gradient(to bottom, var(--bg) 0, rgba(8, 11, 20, .2) 20%, rgba(8, 11, 20, .1) 48%, rgba(8, 11, 20, .75) 78%, var(--bg) 100%);
 }
 
 @keyframes heroIn {
@@ -174,14 +174,16 @@ a { color: var(--amber); text-underline-offset: .2em; }
 .hero-text {
     position: relative;
     z-index: 2;
-    padding: 80px 20px 15vh;
+    width: 100%;
+    padding: 36svh 20px 104px;
 }
 
 h1 {
     font-family: 'Bodoni Moda', serif;
     font-weight: 900;
-    font-size: clamp(4.4rem, 23vw, 13rem);
-    line-height: .86;
+    font-size: clamp(2.6rem, 12.2vw, 8.5rem);
+    line-height: .92;
+    white-space: nowrap;
     margin: 0;
     letter-spacing: -.035em;
     text-shadow: 0 6px 40px rgba(0, 0, 0, .8);
@@ -195,8 +197,8 @@ h1 .t-top {
 h1 em {
     display: block;
     font-weight: 400;
-    font-size: 1.08em;
-    margin-top: -.02em;
+    font-size: .82em;
+    margin-top: .04em;
     color: var(--amber);
     letter-spacing: -.01em;
     text-shadow: 0 6px 40px rgba(0, 0, 0, .8);
@@ -217,8 +219,71 @@ h1 em {
     from { opacity: 0; }
 }
 
+/* dal canticchio alla musica: una linea incerta che diventa forma d'onda */
+.hum2music {
+    width: min(100%, 540px);
+    margin: 26px auto 0;
+    animation: fadeIn .6s 1.5s backwards;
+}
+
+.hum2music svg {
+    display: block;
+    width: 100%;
+    height: clamp(54px, 9vw, 84px);
+    overflow: visible;
+}
+
+.hum-line {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1;
+    animation: humDraw 1.5s 1.7s ease-in-out backwards;
+}
+
+.hum-bars rect {
+    fill: var(--amber);
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation:
+        barIn .5s calc(3s + var(--i) * 32ms) var(--ease-out) backwards,
+        barBeat calc(.9s + var(--i) * 37ms) calc(4.6s + var(--i) * 53ms) ease-in-out infinite alternate;
+}
+
+@keyframes humDraw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes barIn {
+    from { transform: scaleY(0); opacity: 0; }
+}
+
+@keyframes barBeat {
+    to { transform: scaleY(.55); }
+}
+
+.hero.offscreen .hum-bars rect { animation-play-state: paused; }
+
+.hum-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 10px 0 0;
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #b9b4a8;
+}
+
+.hum-labels span:last-child { color: var(--amber); text-align: right; }
+
 .dedica {
-    margin: 30px auto 32px;
+    margin: 26px auto 32px;
     max-width: 30em;
     font-size: clamp(1.05rem, 1.6vw, 1.25rem);
     font-weight: 400;
@@ -252,6 +317,20 @@ h1 em {
 .button:active { transform: translateY(1px); }
 
 .hero .button { animation: fadeIn .8s 1.8s backwards; }
+
+/* schermi larghi: il testo a sinistra, il microfono libero a destra */
+@media (min-width: 900px) {
+    .hero { align-items: center; justify-content: flex-start; text-align: left; }
+    .hero-photo { inset: 0 -21% 0 21%; background-position: 50% 45%; -webkit-mask-image: none; mask-image: none; }
+    .hero-photo::after {
+        background:
+            linear-gradient(to right, var(--bg) 0, rgba(8, 11, 20, .6) 22%, transparent 46%),
+            linear-gradient(to bottom, var(--bg) 0, rgba(8, 11, 20, .25) 22%, rgba(8, 11, 20, .1) 60%, var(--bg) 100%);
+    }
+    .hero-text { width: 60%; padding: 90px 0 12vh clamp(28px, 6.5vw, 120px); }
+    h1 { font-size: clamp(3.6rem, 7.3vw, 8.5rem); }
+    .hum2music, .dedica { margin-left: 0; }
+}
 
 .scroll-indicator {
     position: absolute;
@@ -903,7 +982,8 @@ h2 {
     html { scroll-behavior: auto; }
     .rain, .fog, .hero-photo, .arrow-down, .frame::before, .frame video, .stat::before { animation: none; }
     h1 .t-top, h1 em { animation: fadeIn .8s .2s backwards; }
-    .hero-meta, .dedica, .hero .button { animation-delay: .5s; }
+    .hero-meta, .dedica, .hero .button, .hum2music { animation-delay: .5s; }
+    .hum-line, .hum-bars rect { animation: none; }
     .js .reveal > h2,
     .js .reveal.active > h2 { clip-path: none; transform: none; animation: none; transition: opacity .7s ease; }
     .js .reveal.active .stamp { animation: fadeIn .5s backwards; }
